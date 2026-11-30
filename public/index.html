@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>task_manager · Bots</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">◈</span><span>task_manager</span></div>
+        <div class="sidebar-heading">
+          <span>Bots</span><button id="new-menu" title="新建 bot 或群组">＋</button>
+        </div>
+        <div id="sidebar-list" class="sidebar-list"></div>
+        <div class="sidebar-foot">本地运行 · 数据仅存于此电脑</div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div id="current-icon" class="current-icon">◈</div>
+          <div>
+            <strong id="current-name">Bots</strong
+            ><small id="current-subtitle">选择或创建 Bot</small>
+          </div>
+        </header>
+        <section id="messages" class="messages"></section>
+        <form id="composer" class="composer" hidden>
+          <div class="composer-card">
+            <textarea id="message-input" rows="2" placeholder="发送消息，@ 提及群组成员"></textarea>
+            <div id="mention-list" class="mention-list" hidden></div>
+            <div class="composer-actions">
+              <span id="recipient-label"></span><button type="submit">发送 ↑</button>
+            </div>
+          </div>
+        </form>
+      </main>
+      <aside id="details" class="details"></aside>
+    </div>
+    <dialog id="create-dialog">
+      <form id="create-form">
+        <div class="dialog-title">
+          <strong id="dialog-title"></strong
+          ><button type="button" id="dialog-close" aria-label="关闭">×</button>
+        </div>
+        <label
+          >名称<input id="create-name" name="name" maxlength="64" required placeholder="输入名称"
+        /></label>
+        <div id="bot-fields">
+          <label
+            >身份<textarea
+              id="create-identity"
+              name="identity"
+              rows="4"
+              placeholder="这个 Bot 负责什么？"
+            ></textarea>
+          </label>
+          <label
+            >智能体<select id="create-agent" name="agent">
+              <option value="claude">Claude Code</option>
+              <option value="codex">Codex</option>
+            </select></label
+          >
+        </div>
+        <div id="group-fields" hidden>
+          <span class="field-label">成员</span>
+          <div id="member-list" class="member-list"></div>
+          <p class="hint">至少选择两个 Bot</p>
+        </div>
+        <p id="dialog-error" class="dialog-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel">取消</button
+          ><button type="submit" class="primary">创建</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
